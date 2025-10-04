@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://cm16pt2y00sea"]
+
+[ext_resource type="Script" uid="uid://cdgooq6iapimh" path="res://ball_spawner/ball_spawner.gd" id="1_340xm"]
+[ext_resource type="PackedScene" uid="uid://k0mu4amnps78" path="res://ball/ball_scene.tscn" id="2_cxkvv"]
+
+[node name="ball_spawner" type="Node2D"]
+script = ExtResource("1_340xm")
+ball_scene = ExtResource("2_cxkvv")

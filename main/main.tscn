@@ -1,0 +1,51 @@
+[gd_scene load_steps=5 format=3 uid="uid://d38u2bpn6gre1"]
+
+[ext_resource type="PackedScene" uid="uid://cm16pt2y00sea" path="res://ball_spawner/ball_spawner.tscn" id="1_53q0u"]
+[ext_resource type="Script" uid="uid://b8rob8ktk2et8" path="res://main/main.gd" id="1_xwkvk"]
+[ext_resource type="PackedScene" uid="uid://13enp76a3t76" path="res://mouse/mouse.tscn" id="2_pjrb6"]
+[ext_resource type="PackedScene" uid="uid://c8ek5uqqquh8y" path="res://ui/game_over.tscn" id="4_c651c"]
+
+[node name="main" type="Node2D" groups=["main"]]
+script = ExtResource("1_xwkvk")
+
+[node name="mouse" parent="." instance=ExtResource("2_pjrb6")]
+
+[node name="ball_spawner" parent="." instance=ExtResource("1_53q0u")]
+
+[node name="score_label" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 287.5
+offset_top = 2.0
+offset_right = 342.5
+offset_bottom = 47.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score_Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 299.0
+offset_top = 140.0
+offset_right = 339.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Game_over" parent="MarginContainer" instance=ExtResource("4_c651c")]
+visible = false
+layout_mode = 2
+
+[connection signal="timeout" from="Score_Timer" to="." method="_on_score_timer_timeout"]

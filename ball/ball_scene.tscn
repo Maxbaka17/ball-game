@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://k0mu4amnps78"]
+
+[ext_resource type="Script" uid="uid://bv0pgp31x56jb" path="res://ball/ball_scene.gd" id="1_muna4"]
+[ext_resource type="Texture2D" uid="uid://b3narn2yajmod" path="res://ball/balll_white.png" id="2_h7yqj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_muna4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6laqm"]
+radius = 17.029387
+
+[node name="ball_scene" type="CharacterBody2D"]
+script = ExtResource("1_muna4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CircleShape2D_muna4")
+
+[node name="BalllWhite" type="Sprite2D" parent="."]
+position = Vector2(-0.5, 0)
+scale = Vector2(1.03125, 1)
+texture = ExtResource("2_h7yqj")
+
+[node name="Area2D" type="Area2D" parent="." groups=["ball"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_6laqm")
